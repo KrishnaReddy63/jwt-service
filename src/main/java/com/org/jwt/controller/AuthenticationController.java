@@ -1,0 +1,51 @@
+package com.org.jwt.controller;
+
+import com.org.jwt.entity.User;
+import com.org.jwt.request.LoginRequestDetails;
+import com.org.jwt.request.RegisterUser;
+import com.org.jwt.response.GlobalResponse;
+import com.org.jwt.response.LoginResponse;
+import com.org.jwt.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthenticationController {
+
+    @Autowired
+    UserService userService;
+
+    @GetMapping("/welcome")
+    public String getMessage() {
+        return "Hello";
+    }
+
+
+    @PostMapping("/registerUser")
+    public ResponseEntity<User> registerUser(@RequestBody RegisterUser user) {
+        User user1 = userService.registerUser(user);
+        return new ResponseEntity<>(user1, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequestDetails user) {
+        LoginResponse login = userService.login(user);
+        return new ResponseEntity<>(login, HttpStatus.OK);
+    }
+
+    @GetMapping("/getAllUsers")
+    public ResponseEntity<GlobalResponse<List<User>>> getAllUsers(){
+        List<User> users = userService.fetchAllUsers();
+        GlobalResponse<List<User>> listGlobalResponse = new GlobalResponse<>();
+        listGlobalResponse.setData(users);
+        listGlobalResponse.setMessage("Users data fetched successfully");
+        listGlobalResponse.setHttpStatus(HttpStatus.OK.value());
+        return ResponseEntity.ok(listGlobalResponse);
+    }
+
+}
