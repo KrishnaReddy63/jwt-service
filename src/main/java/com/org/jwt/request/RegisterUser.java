@@ -1,20 +1,26 @@
 package com.org.jwt.request;
 
+import com.org.jwt.entity.Address;
+
 public class RegisterUser {
     private String name;
     private String email;
     private String password;
     private String mobileNo;
+    private String role;
+    private Address address;
 
     public RegisterUser() {
 
     }
 
-    public RegisterUser(String name, String email, String password, String mobileNo) {
+    public RegisterUser(String name, String email, String password, String mobileNo, String role, Address address) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.mobileNo = mobileNo;
+        this.role = role;
+        this.address = address;
     }
 
     public String getName() {
@@ -47,5 +53,21 @@ public class RegisterUser {
 
     public void setMobileNo(String mobileNo) {
         this.mobileNo = mobileNo;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }

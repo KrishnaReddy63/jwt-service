@@ -27,9 +27,9 @@ public class AuthenticationController {
 
 
     @PostMapping("/registerUser")
-    public ResponseEntity<User> registerUser(@RequestBody RegisterUser user) {
-        User user1 = userService.registerUser(user);
-        return new ResponseEntity<>(user1, HttpStatus.CREATED);
+    public ResponseEntity<GlobalResponse<Object>> registerUser(@RequestBody RegisterUser user) {
+        GlobalResponse<Object> objectGlobalResponse = userService.registerUser(user);
+        return new ResponseEntity<>(objectGlobalResponse, HttpStatus.CREATED);
     }
 
     @PostMapping("/login")
