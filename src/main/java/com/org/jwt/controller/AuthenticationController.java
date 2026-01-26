@@ -6,6 +6,7 @@ import com.org.jwt.request.RegisterUser;
 import com.org.jwt.response.GlobalResponse;
 import com.org.jwt.response.LoginResponse;
 import com.org.jwt.service.UserService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/auth")
+@Slf4j
 public class AuthenticationController {
 
     @Autowired
@@ -28,6 +30,7 @@ public class AuthenticationController {
 
     @PostMapping("/registerUser")
     public ResponseEntity<GlobalResponse<Object>> registerUser(@RequestBody RegisterUser user) {
+        log.info("register user.....");
         GlobalResponse<Object> objectGlobalResponse = userService.registerUser(user);
         return new ResponseEntity<>(objectGlobalResponse, HttpStatus.CREATED);
     }
